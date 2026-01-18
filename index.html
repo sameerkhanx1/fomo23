@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOMO RETURN</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="hidden" id="header">
+ <h1>FOMO RETURN</h1>
+ <div class="profile">
+   <img id="avatar" src="https://via.placeholder.com/40" onclick="toggleMenu()">
+   <div id="menu" class="menu">
+     <button onclick="copyReferral()">Copy Referral Link</button>
+     <button onclick="logout()">Logout</button>
+   </div>
+ </div>
+ <div>
+   <span class="balance">Balance: <span id="balance">0</span> PKR</span>
+   <button class="btn btn-red" onclick="withdraw()">Withdraw</button>
+ </div>
+</header>
+
+<div class="container">
+
+<!-- AUTH -->
+<div class="auth" id="auth">
+<h2>Login / Signup</h2>
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<br>
+<button class="btn btn-red" onclick="signup()">Sign Up</button>
+<button class="btn btn-red" onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+<div class="app-card">
+<h2>Investment Plans</h2>
+<div class="plans" id="plans-container"></div>
+</div>
+
+<!-- 3 Info Cards -->
+<div class="cards">
+<div class="card">
+<h3>💡 Motivation</h3>
+<p>“The rich don’t work for money. They make money work for them.”</p>
+</div>
+
+<div class="card">
+<h3>📊 Our Work</h3>
+<p>We use smart trading strategies, risk management, and experience to grow capital and share profits fairly.</p>
+</div>
+
+<div class="card">
+<h3>🧑‍💻 24/7 Support</h3>
+<p>Our support team is always available to help you with any questions or issues.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- Deposit Modal -->
+<div class="modal" id="planModal">
+<div class="modal-box">
+<h2>Deposit Information</h2>
+<img src="Easypaisa-logo.png">
+<p><b>Account Name:</b> KAMI</p>
+<p><b>Account Number:</b> 0340 1875853</p>
+<button class="btn btn-red" onclick="confirmDeposit()">I Have Paid </button>
+<button class="btn" onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<!-- Withdraw Modal -->
+<div class="modal" id="withdrawModal">
+<div class="modal-box">
+<h2>Withdraw Funds</h2>
+
+<p>Minimum withdrawal: 800 PKR</p>
+<p id="withdrawNote" style="color:red;"></p>
+
+<label><input type="radio" name="method" value="JazzCash" checked> JazzCash</label><br>
+<label><input type="radio" name="method" value="Easypaisa"> Easypaisa</label><br><br>
+
+<input id="withdrawNumber" placeholder="Account Number" style="width:100%;padding:10px"><br><br>
+<input id="withdrawAmount" type="number" placeholder="Amount (Min 800 PKR)" style="width:100%;padding:10px" oninput="checkWithdraw()"><br><br>
+
+<button class="btn btn-red" id="withdrawBtn" disabled onclick="submitWithdraw()">Withdraw</button>
+<button class="btn" onclick="closeWithdraw()">Cancel</button>
+</div>
+</div>
+
+<!-- WhatsApp Support -->
+<a href="https://wa.me/+22223670419" class="support" target="_blank">WhatsApp Support</a>
+
+<script src="app.js"></script>
+</body>
+</html>
